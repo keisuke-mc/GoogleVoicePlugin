@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>GoogleVoicePlugin</AssemblyName>
+    <RootNamespace>GoogleVoicePlugin</RootNamespace>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="YukkuriMovieMaker.Plugin">
+      <HintPath>$(YMM4DirPath)YukkuriMovieMaker.Plugin.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="YukkuriMovieMaker.Controls">
+      <HintPath>$(YMM4DirPath)YukkuriMovieMaker.Controls.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="NAudio">
+      <HintPath>$(YMM4DirPath)NAudio.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="NAudio.Core">
+      <HintPath>$(YMM4DirPath)NAudio.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyToYmm4" AfterTargets="Build" Condition="'$(YMM4DirPath)' != ''">
+    <MakeDir Directories="$(YMM4DirPath)user\plugin\$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(YMM4DirPath)user\plugin\$(AssemblyName)" />
+  </Target>
+
+  <Target Name="CreateYmme" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PackageDirectory>$(IntermediateOutputPath)ymme\</PackageDirectory>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PackageDirectory)" />
+    <MakeDir Directories="$(PackageDirectory)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PackageDirectory)" />
+    <Copy SourceFiles="K:\ソフト開発\ymm4 google\Readme.txt" DestinationFolder="$(PackageDirectory)" />
+    <ZipDirectory SourceDirectory="$(PackageDirectory)" DestinationFile="$(TargetDir)$(AssemblyName).ymme" Overwrite="true" />
+  </Target>
+</Project>
