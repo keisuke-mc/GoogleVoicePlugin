@@ -1,0 +1,2 @@
+# GoogleVoicePlugin
+YMM4でgoogle翻訳の音声を実装します
