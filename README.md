@@ -5,8 +5,6 @@ YMM4 / YMM4 Lite用のGoogle翻訳TTS音声プラグインです。
 
 ## ビルド
 
-`Directory.Build.props` は、ワークスペース内のYMM4本体を参照するよう設定済みです。
-
 ```powershell
 dotnet build .\GoogleVoicePlugin.csproj -c Debug
 dotnet build .\GoogleVoicePlugin.csproj -c Release
